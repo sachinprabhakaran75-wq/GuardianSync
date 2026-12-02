@@ -15,7 +15,7 @@
 
     <!-- Application tag must be directly inside manifest -->
     <application
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:label="CrestSOSAPP"
         android:theme="@style/Theme.CrestSosApp">
 

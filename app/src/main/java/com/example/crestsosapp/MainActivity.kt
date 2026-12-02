@@ -254,11 +254,17 @@ class MainActivity : AppCompatActivity() {
         }
 
         try {
-            // IMPORTANT: Replace with the actual recipient phone number
-            val phoneNumber = "9150577859"
+            val prefs = getSharedPreferences("sos_prefs", Context.MODE_PRIVATE)
+            val phoneNumber = prefs.getString("emergency_number", "")?.trim().orEmpty()
+            if (phoneNumber.isEmpty()) {
+                runOnUiThread {
+                    Toast.makeText(this, "No emergency contact configured in settings.", Toast.LENGTH_LONG).show()
+                }
+                return
+            }
             SmsManager.getDefault().sendTextMessage(phoneNumber, null, sosMessage, null, null)
             runOnUiThread {
-                Toast.makeText(this, "SOS message sent to $phoneNumber!", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, "SOS message sent to configured emergency contact!", Toast.LENGTH_LONG).show()
             }
         } catch (e: Exception) {
             Log.e("SMS", "Failed to send SOS: ${e.message}")

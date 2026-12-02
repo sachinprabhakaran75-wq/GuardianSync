@@ -10,3 +10,11 @@
 local.properties
 build/
 app/build/
+*.apk
+*.aab
+*.keystore
+*.jks
+.env
+.env.*
+google-services.json
+exportToHTML/
